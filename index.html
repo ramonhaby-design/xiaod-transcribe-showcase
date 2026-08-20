@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小D转录 · AI 音视频转录 Agent</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --success: #4ade80;
+    --warn: #fbbf24;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding-bottom: 60px;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  header {
+    padding: 60px 0 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .logo {
+    width: 72px; height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 700; color: #0f172a;
+    margin: 0 auto 20px;
+  }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+  .subtitle { color: var(--muted); font-size: 18px; max-width: 600px; margin: 0 auto; }
+  .badge-row { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 16px; font-size: 14px; color: var(--muted);
+  }
+  .badge.hot { color: var(--success); border-color: rgba(74,222,128,.3); }
+  section { margin-bottom: 40px; }
+  h2 {
+    font-size: 22px; font-weight: 600; margin-bottom: 16px;
+    padding-left: 14px; border-left: 4px solid var(--accent);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .flow {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+    margin: 16px 0;
+  }
+  .flow-step {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 14px; text-align: center; flex: 1; min-width: 100px;
+  }
+  .flow-arrow { color: var(--accent); font-size: 20px; }
+  .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .spec-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .spec-item .label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .spec-item .value { font-size: 15px; font-weight: 500; }
+  .cmd-block {
+    background: #0b1220; border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 18px; font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 14px; overflow-x: auto; margin: 10px 0;
+  }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .muted { color: var(--muted); }
+  .tag { display: inline-block; background: rgba(56,189,248,.12); color: var(--accent); border-radius: 6px; padding: 2px 10px; font-size: 13px; margin-right: 8px; }
+  .success { color: var(--success); }
+  .warn { color: var(--warn); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 24px; }
+  @media (max-width: 600px) {
+    h1 { font-size: 26px; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo">D</div>
+    <h1>小D转录</h1>
+    <p class="subtitle">AI 音视频转录 Agent —— 把播客、视频、会议录音变成干净可读的本地 Markdown</p>
+    <div class="badge-row">
+      <span class="badge hot">● 已上线运行</span>
+      <span class="badge">豆包流式语音识别 2.0</span>
+      <span class="badge">Hermes Agent</span>
+      <span class="badge">飞书接入</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section>
+    <h2>它能做什么</h2>
+    <div class="card">
+      <p>小D转录是一个部署在本地、通过飞书对话驱动的音视频转录 Agent。你只需要把链接发给它，它自动完成：</p>
+      <div class="flow">
+        <div class="flow-step">📥 下载音频<br><span class="muted" style="font-size:12px">yt-dlp</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">🔧 标准化<br><span class="muted" style="font-size:12px">ffmpeg 16kHz PCM</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">🎙️ 语音识别<br><span class="muted" style="font-size:12px">豆包 ASR 2.0</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">📄 输出 Markdown<br><span class="muted" style="font-size:12px">落库 Obsidian</span></div>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:14px">长音频自动按 3 分钟分段转录，再合并为一份完整干净的转录稿，分段文件不保留。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>怎么用</h2>
+    <div class="card">
+      <p>在飞书对话里对它说：</p>
+      <div class="cmd-block">小D转录 + 音视频链接</div>
+      <p class="muted" style="font-size:14px">例如：「小D转录 https://www.bilibili.com/video/xxx」「小D转录，帮我转写这期播客」</p>
+      <p style="margin-top:12px">转录完成后，它会返回：</p>
+      <ul>
+        <li>📄 完整转录稿（Markdown，自动存入 Obsidian 知识库）</li>
+        <li>🔗 转录结果文件的绝对路径</li>
+        <li>📊 运行记录与音频时长</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>支持什么输入</h2>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <div class="label">🎧 播客</div>
+        <div class="value">小宇宙 / Apple Podcasts 公开链接</div>
+      </div>
+      <div class="spec-item">
+        <div class="label">🎬 视频</div>
+        <div class="value">Bilibili / YouTube 公开链接</div>
+      </div>
+      <div class="spec-item">
+        <div class="label">🎙️ 录音</div>
+        <div class="value">公开可下载的音频/视频 URL</div>
+      </div>
+      <div class="spec-item">
+        <div class="label">📁 本地文件</div>
+        <div class="value">本机可读的媒体文件路径</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>技术栈</h2>
+    <div class="card">
+      <span class="tag">yt-dlp</span>
+      <span class="tag">ffmpeg</span>
+      <span class="tag">豆包流式语音识别 2.0</span>
+      <span class="tag">websockets</span>
+      <span class="tag">Hermes Agent</span>
+      <span class="tag">Obsidian</span>
+      <span class="tag">飞书 Lark</span>
+      <p class="muted" style="margin-top:12px;font-size:14px">基于 Hermes Agent 框架 + 自定义 doubao-transcribe Skill，通过飞书即时通讯作为交互入口。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>使用限制</h2>
+    <div class="card">
+      <ul>
+        <li><span class="warn">⚠️ 仅支持公开、可合法访问的音视频链接</span>——不绕过登录、付费墙、DRM 或访问控制</li>
+        <li><span class="warn">⚠️ 需要配置火山引擎豆包 ASR API Key</span>（转录服务按量计费）</li>
+        <li><span class="warn">⚠️ 识别质量为机器初稿</span>——专有名词/人名可能需人工校对</li>
+        <li><span class="warn">⚠️ 长音频转录耗时随长度增长</span>（3 分钟分段处理，避免连接超时）</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>实际运行效果</h2>
+    <div class="card">
+      <p class="success">✅ 端到端测试通过：Bilibili 视频 BV1cE3k6nEBn（4 分 49 秒）</p>
+      <ul style="margin-top:10px">
+        <li>下载（yt-dlp）：6 秒</li>
+        <li>标准化（ffmpeg）：即时完成</li>
+        <li>转录（豆包 ASR 2.0）：约 2.5 分钟</li>
+        <li>输出：完整中文转录稿，自动落库 Obsidian</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>小D转录 · AI 音视频转录 Agent · 2026 年 8 月</p>
+    <p class="muted" style="margin-top:6px;font-size:13px">由 Hermes Agent 驱动 · 生财有术 AI Agent 架构师实战手册项目</p>
+  </footer>
+</div>
+</body>
+</html>
